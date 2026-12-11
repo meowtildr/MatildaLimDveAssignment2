@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Morrow valet stand · DVE Assignment 2</title>
+<meta name="description" content="Morrow is a valet stand with a hanger beam, a swivel mirror and a fold-out shoe platform.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">DVE Assignment 2</div>
+    <nav aria-label="Main"><a href="#" aria-current="page">Furniture</a><a href="#">Lighting</a><a href="#">Objects</a></nav>
+    <div class="tools">
+      <button aria-label="Search"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 4 4"/></svg></button>
+      <button class="cart" id="cart" aria-label="Cart, 0 items"><svg class="i" viewBox="0 0 20 20"><path d="M3 7h14l-1.4 8.500a1.500 1.500 0 0 1-1.500 1.200H5.900a1.500 1.500 0 0 1-1.500-1.200zM7 7a3 3 0 0 1 6 0"/></svg><b id="cartN">0</b></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" aria-label="3D viewer">
+      <model-viewer alt="Morrow valet stand with shoe platform, swivel mirror and hanger beam" src="Furniture.glb" ar ar-modes="scene-viewer webxr quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1" auto-rotate camera-orbit="-149.3deg 78.92deg 0.6561m" field-of-view="30deg">
+        <button class="Hotspot" slot="hotspot-8" data-position="-0.3123038696566722m 0.005000000237487201m -0.38144882709297356m" data-surface="0 0 909 902 895 0.45191403288299625 0.04097564854995916 0.5071103185670446" data-normal="0m 1m 0m" data-visibility-attribute="visible"><div class="HotspotAnnotation">Shoe platform</div></button>
+        <button class="Hotspot" slot="hotspot-9" data-position="-0.3521456170479173m 0.25178424725765935m -0.36890869717801594m" data-surface="8 0 2651 2270 2271 0.7682275076327996 0.10036055040195531 0.13141194196524514" data-normal="0.08612895810105492m 0.9593173525124653m -0.26887175334144203m" data-visibility-attribute="visible"><div class="HotspotAnnotation">Mirror swivel</div></button>
+        <button class="Hotspot" slot="hotspot-10" data-position="-0.2750790940724945m 0.255106846816353m -0.34581946825740384m" data-surface="5 0 343 351 744 0.6681832528791801 0.26752886503788115 0.06428788208293876" data-normal="-0.07276446113660577m -0.5580772775358146m 0.8265924542927506m" data-visibility-attribute="visible"><div class="HotspotAnnotation">Hanger beam</div></button>
+        <div class="progress-bar hide" slot="progress-bar"><div class="update-bar"></div></div>
+        <button slot="ar-button" id="ar-button">View in your space</button>
+        <div id="ar-prompt"><img alt="" src="ar_hand_prompt.webp"></div>
+      </model-viewer>
+
+      <div class="title">
+        <p class="crumb">Furniture / Valet stands</p>
+        <h1>Morrow<br>Valet stand</h1>
+        <div class="sw" id="variants" role="radiogroup" aria-label="Finish"></div>
+      </div>
+
+      <div class="cam" role="group" aria-label="Camera">
+        <button data-orbit="-107.5deg 0deg auto">Top</button>
+        <button data-orbit="-17.5deg 90deg auto">Side</button>
+        <button data-orbit="-107.5deg 90deg auto">Front</button>
+        <button id="rotation" aria-pressed="true">Auto-rotate</button>
+        <button id="reset">Reset view</button>
+      </div>
+      <p id="status" role="status">Loading model…</p>
+    </section>
+
+    <aside class="info">
+      <div class="count" aria-live="polite"><b id="cur">01</b><span>/ 03</span></div>
+      <div class="arrows">
+        <button id="prev" aria-label="Previous finish"><svg class="i" viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></svg></button>
+        <button id="next" aria-label="Next finish"><svg class="i" viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></button>
+      </div>
+      <p class="fname" id="fname"></p>
+      <div class="rail"><i id="rail"></i></div>
+
+      <div class="group">
+        <h2>Explore parts</h2>
+        <div id="parts"></div>
+        <h2>Animations</h2>
+        <div id="animations"></div>
+      </div>
+
+      <div class="facts">
+        <div><small>Designer</small>Matilda Lim</div>
+      </div>
+      <p class="desc">A valet stand for the end of the day. Hang a jacket on the beam, check the fit in the mirror, and keep your shoes off the floor on the platform.</p>
+      <p class="price">$385</p>
+      <div class="buy">
+        <button class="add" id="add">Add to cart</button>
+        <button class="heart" id="heart" aria-pressed="false" aria-label="Save to wishlist"><svg class="i" viewBox="0 0 20 20" width="22" height="22"><path d="M10 16.500S3 12.400 3 7.800A3.800 3.800 0 0 1 10 6a3.800 3.800 0 0 1 7 1.800c0 4.600-7 8.700-7 8.700z"/></svg></button>
+      </div>
+    </aside>
+  </main>
+</div>
+<script src="script.js"></script>
+<script type="module" src="model-viewer.min.js"></script>
+</body>
+</html>
